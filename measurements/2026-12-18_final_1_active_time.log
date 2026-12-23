@@ -1,0 +1,93 @@
+    0.000 [000000121072] <INF> "audio": CSV,960,870,184.61,11.1,435275,166.04,19.5,533289,2348.27,-0.335,1397870
+    0.071 
+    0.072 
+    0.075 === Clarinet Tuner & Metronome ===
+    0.084 LEFT: metronome | RIGHT: tuner | ENTER: start/stop | UP/DOWN: BPM or A4 | tap: tap tempo / wake
+    0.088 Note: LEFT cannot wake the board from sleep.
+    0.088 
+    0.093 [000000000004] <INF> "ui": [METRO] 120 BPM (stopped)
+    1.576 [000000001504] <INF> "ui": [TUNER] A4 = 442 Hz, ENTER to start
+    1.581 [000000001504] <INF> "ui": [TUNER] start (A4 = 442 Hz)
+    2.587 [000000002508] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+    3.683 [000000003604] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+    4.705 [000000004625] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+    5.801 [000000005721] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+    6.823 [000000006742] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+    7.919 [000000007838] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+    8.940 [000000008858] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   10.036 [000000009954] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   11.058 [000000010975] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   12.154 [000000012071] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   13.176 [000000013092] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   14.273 [000000014188] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   15.055 [000000014952] <INF> "audio": ACTIVE A n=100 voiced 100 per hop: period 9961470 active 694518 algo 528103 cyc
+   15.298 [000000015195] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   16.302 [000000016216] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   17.417 [000000017312] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   18.420 [000000018333] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   19.535 [000000019429] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   20.539 [000000020450] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   21.653 [000000021546] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   22.657 [000000022566] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   23.770 [000000023662] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   24.775 [000000024683] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   25.888 [000000025779] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   26.893 [000000026800] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   28.008 [000000027896] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   28.501 [000000028400] <INF> "audio": ACTIVE B n=100 voiced 100 per hop: period 9961469 active 1559986 algo 1396546 cyc
+   29.000 [000000028906] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   30.096 [000000030002] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   31.118 [000000031023] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   32.214 [000000032119] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   33.236 [000000033139] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   34.333 [000000034236] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   35.354 [000000035256] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   36.450 [000000036352] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   37.472 [000000037373] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   38.568 [000000038469] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   39.590 [000000039490] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   40.686 [000000040586] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   41.708 [000000041607] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   41.966 [000000041848] <INF> "audio": ACTIVE A n=100 voiced 100 per hop: period 9961472 active 694644 algo 528094 cyc
+   42.715 [000000042614] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   43.830 [000000043710] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   44.833 [000000044731] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   45.948 [000000045827] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   46.951 [000000046847] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   48.065 [000000047943] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   49.069 [000000048964] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   50.183 [000000050060] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   51.187 [000000051081] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   52.301 [000000052177] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   53.305 [000000053198] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   54.420 [000000054294] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   55.412 [000000055296] <INF> "audio": ACTIVE B n=100 voiced 100 per hop: period 9961472 active 1558734 algo 1396540 cyc
+   55.423 [000000055304] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   56.509 [000000056400] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   57.530 [000000057421] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   58.627 [000000058517] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   59.648 [000000059537] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   60.744 [000000060633] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   61.766 [000000061654] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   62.862 [000000062750] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   63.884 [000000063771] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   64.980 [000000064867] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   66.002 [000000065888] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   67.098 [000000066984] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   68.120 [000000068005] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+   68.878 [000000068744] <INF> "audio": ACTIVE A n=100 voiced 100 per hop: period 9961472 active 694635 algo 528089 cyc
+   69.128 [000000069012] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   70.242 [000000070108] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   71.246 [000000071128] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   72.360 [000000072225] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   73.363 [000000073245] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   74.477 [000000074341] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   75.481 [000000075362] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   76.595 [000000076458] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   77.599 [000000077479] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   78.714 [000000078575] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   79.717 [000000079596] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   80.832 [000000080692] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   81.835 [000000081713] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  -0 ct  [-----*-----]  IN TUNE
+   82.322 [000000082192] <INF> "audio": ACTIVE B n=100 voiced 100 per hop: period 9961472 active 1560079 algo 1396538 cyc
+   82.326 [000000082193] <INF> "audio": MEASUREMENT DONE

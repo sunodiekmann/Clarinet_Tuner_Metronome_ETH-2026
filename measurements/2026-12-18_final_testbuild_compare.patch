@@ -1,0 +1,36 @@
+--- Application/task_audio.c
++++ Application/task_audio.c
+@@ -33,7 +33,7 @@
+ 
+ // Benchmark mode: additionally run the baseline and the other algorithm on every frame,
+ // print one CSV line per hop and the cycle statistics every PROFILE_FRAMES frames:
+-#define TUNER_BENCHMARK 0
++#define TUNER_BENCHMARK 1
+ #define PROFILE_FRAMES  100
+ 
+ // Algorithm used by the tuner:
+@@ -278,7 +278,12 @@
+   LOGF_INF("CSV,hop,level,naive_f0,naive_conf,naive_cyc,A_f0,A_conf,A_cyc,B_f0,B_conf,B_cyc\r\n");
+ #endif
+ 
+-  // The UI starts and stops the stream (audio_start/audio_stop).
++  // Test build: press RIGHT and ENTER (start the tuner) without buttons.
++  vTaskDelay(1500);
++  struct ui_event press = {.type = EVT_BTN_RIGHT, .tick = xTaskGetTickCount()};
++  xQueueSend(queue_ui, &press, portMAX_DELAY);
++  press.type = EVT_BTN_ENTER;
++  xQueueSend(queue_ui, &press, portMAX_DELAY);
+ 
+   while (1) {
+     uint32_t bits = 0;
+--- Application/task_ui.c
++++ Application/task_ui.c
+@@ -36,7 +36,7 @@
+ #define BTN_REPEAT_DLY_MS 500   // UP/DOWN held this long start to repeat ...
+ #define BTN_REPEAT_MS     100   // ... one step every BTN_REPEAT_MS.
+ #define BTN_HELD_POLL_MS  20    // Queue timeout while UP/DOWN is held.
+-#define TUNER_AUTOSTOP_MS 10000 // A running tuner stops after this long without a note.
++#define TUNER_AUTOSTOP_MS 600000 // A running tuner stops after this long without a note.
+ #define IDLE_STOP2_MS     10000 // Stop 2 after this long without any event (nothing running).
+ #define TUNER_PRINT_MS    1000  // Period of the serial tuner output.
+ #define REF_DISPLAY_MS    1500  // How long the matrix shows a changed reference A4.

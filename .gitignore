@@ -1,0 +1,25 @@
+# Private notes and course material
+/0[0-9]_*.md
+/*.pdf
+/guides/
+/submission/
+/report/report_my_draft.tex
+
+# Lab code of the course (no licence, see README)
+/ClarinetTuner/Drivers/lsm6dsv16bx/
+/ClarinetTuner/Application/rtos_spi.*
+/ClarinetTuner/Application/rtos_logf.*
+
+# Build output, editor and local settings
+build/
+.vscode/
+.settings/
+.cache/
+__pycache__/
+compile_commands.json
+/ClarinetTuner/STM32L476XX_FLASH.ld
+*.aux
+*.log
+*.out
+*.synctex.gz
+!/measurements/*.log

@@ -1,0 +1,221 @@
+% Build (in this folder):  pdflatex report.tex   (twice, for the table numbers)
+% Figure 2 is made by:     python3 tools/plot_errors.py measurements/2026-12-18_final_1_tones.log report/errors.pdf
+
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{multicol}
+\usepackage[hidelinks]{hyperref}
+
+% ==== Layout =================================================================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\columnsep}{0.7cm}
+\setlength{\multicolsep}{4pt}
+\raggedcolumns
+\emergencystretch=1em
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{2pt}
+\captionsetup{font=small,labelfont=bf,skip=3pt,hypcap=false}
+\setlist[itemize]{leftmargin=1.1em,itemsep=1pt,topsep=1pt,parsep=0pt}
+
+% Table or figure inside a column (floats are not possible in multicols):
+\newenvironment{colblock}{\par\vspace{4pt}\begin{minipage}{\linewidth}\centering\small}
+                         {\end{minipage}\par\vspace{5pt}}
+
+\lstset{
+  language=C, basicstyle=\ttfamily\scriptsize,
+  frame=single, rulecolor=\color{gray!50}, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, aboveskip=2pt, belowskip=0pt,
+  morekeywords={uint32_t}
+}
+
+\AtBeginDocument{\abovedisplayskip=3pt \belowdisplayskip=3pt \abovedisplayshortskip=2pt \belowdisplayshortskip=3pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Clarinet Tuner and Metronome on the STM32}\\[2pt]
+  Dominic Diekmann \quad|\quad Embedded Systems Mini Project, December 2026
+\end{center}
+
+\begin{multicols}{2}
+% =============================================================================
+\section{Goal and Setup}
+
+As a clarinet player, I need two important tools: a metronome to stay on beat and a tuner to stay in tune. This is a perfect problem for the Embedded Systems Mini Project, because it uses both the microphone and the IMU. Additionally, a clarinet has strong odd harmonics in the lower register, where a simple algorithm that takes the loudest FFT bin might struggle. So the goal was to develop two main functions:
+\begin{itemize}
+  \item \textbf{Tuner:} It detects the played note with the microphone and shows if it is in tune, too low or too high. One LED blinks if the note is too low and the other one if it is too high. The closer the note is, the faster the LED blinks, and both stay on if it is in tune. The LED matrix and the serial monitor show the deviation as well. The reference is A4 = 442\,Hz, but it can be changed. Since a Bb clarinet sounds two semitones lower than written, the written note is also shown.
+  \item \textbf{Metronome:} The tempo goes from 40 to 248\,BPM. It can be set either with the up and down buttons or by tapping the beat directly on the board. The IMU detects the taps itself and sends an interrupt, and the tempo is the average over the last taps (up to 8). It is then shown on the LED matrix.
+\end{itemize}
+
+However, for our comparison we only looked at the tuner, where we implemented two more advanced algorithms. To get feedback often enough, the next window already starts while the current one is still being collected. So we have a window size of 4096 samples, and a new window starts every 2048 samples. We call one such interval a hop (Table~\ref{tab:setup}).
+
+\begin{colblock}
+  \captionof{table}{Setup of the tuner.}\label{tab:setup}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Sensor        & PDM microphone (DFSDM + DMA) \\
+    Sampling rate & 16.44\,kHz \\
+    Window        & 4096 samples = 249\,ms \\
+    Hop           & 2048 samples = 124.6\,ms \\
+    Clock         & 80\,MHz \\
+    \bottomrule
+  \end{tabular}
+\end{colblock}
+
+The DMA writes the samples continuously into a circular buffer, and the CPU sleeps between two hops as soon as it has processed the window. After 10\,s without use, the board enters the deeper Stop\,2 mode and wakes up with a tap or a button.
+
+We measured the accuracy in cents (ct), where 1\,ct is 1/100 of a semitone. In general, a note is in tune if it doesn't deviate more than 5\,ct up or down. We locked the system clock to the 32.768\,kHz crystal, because the internal oscillator alone was about 0.5\,\% off, which made every note about 8\,ct wrong.
+
+% =============================================================================
+\section{Algorithms}
+
+Both algorithms get the same window and have to find the fundamental frequency between 140 and 2000\,Hz. If we just took the loudest FFT bin, a loud 3rd harmonic would give a note that is an octave and a fifth too high. So we chose two algorithms that should not have this problem.
+
+\textbf{A: FFT + Harmonic Product Spectrum (HPS).} This algorithm works in the frequency domain. First we apply a Hann window and calculate a 4096-point FFT. Then we multiply the magnitude of every bin with the magnitudes at two and three times its frequency: $|X[k]|\cdot|X[2k]|\cdot|X[3k]|$. The bin with the largest product is the fundamental. At the 3rd harmonic, the factors would be the 3rd, 6th and 9th harmonic, which are weaker, so the product is smaller. One bin is 4\,Hz wide, which is already 47\,ct for the lowest note. So we put a parabola through the peak and its two neighbours to get a more exact frequency. We chose this algorithm because the FFT is very fast with the CMSIS-DSP library.
+
+\textbf{B: YIN.}\footnote{A. de Cheveign\'e, H. Kawahara, ``YIN, a fundamental frequency estimator for speech and music'', JASA 111(4), 2002.} This algorithm works in the time domain, directly with the samples. The idea is to shift the signal by $\tau$ samples and compare it with itself. If the shift is exactly one period, the difference is almost zero. So we calculate $d(\tau)=\sum_j (x_j-x_{j+\tau})^2$ over 2048 samples for 120 different shifts and divide it by its running mean. The first dip below 0.15 is then the period, because the later dips are only multiples of it. Here we also use a parabola, and the frequency is $f_0=f_s/\tau$. We chose YIN because it is made for pitch detection and works completely differently.
+\end{multicols}
+
+\begin{center}
+\begin{minipage}[t]{0.485\linewidth}
+\textbf{\small A: FFT + HPS}
+\begin{lstlisting}
+arm_mult_f32(x, hann, x, FFT_N);
+arm_rfft_fast_f32(&rfft, x, fft_out, 0);
+arm_cmplx_mag_f32(fft_out, mag, FFT_N / 2);
+for (uint32_t k = k_min; k <= k_max; k++) {
+  hps[k] = mag[k] * mag[2 * k] * mag[3 * k];
+}
+
+arm_max_f32(&hps[k_min], n, &hps_max, &index);
+k = k_min + index;
+
+
+delta = parabola(mag[k - 1], mag[k], mag[k + 1]);
+f0 = (k + delta) * BIN_HZ;
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\textbf{\small B: YIN}
+\begin{lstlisting}
+for (uint32_t tau = 1; tau <= YIN_TAU_MAX; tau++) {
+  arm_dot_prod_f32(x, &x[tau], YIN_W, &r);
+  d[tau] = e_0 + e_tau - 2.0f * r;
+  sum += d[tau];
+  d_norm[tau] = d[tau] * tau / sum;
+}
+
+tau = TAU_MIN;
+while (d_norm[tau] >= YIN_THRESHOLD) tau++;
+while (d_norm[tau + 1] < d_norm[tau]) tau++;
+
+delta = parabola(d[tau - 1], d[tau], d[tau + 1]);
+f0 = AUDIO_FS_HZ / (tau + delta);
+\end{lstlisting}
+\end{minipage}
+\captionof{figure}{Core of both algorithms (shortened). The three blocks do the same: rate all candidates, choose one, refine it.}\label{fig:code}
+\end{center}
+
+\begin{multicols}{2}
+Figure~\ref{fig:code} shows that both algorithms have the same structure. The difference is what a candidate is: in A it is a frequency bin $k$, and the largest product wins. In B it is a shift $\tau$, and the first small difference wins. Also, A needs only one FFT for all candidates, while B needs a new sum over 2048 samples for every single shift. To make B faster, we expanded the square to $d(\tau)=e_0+e_\tau-2r_\tau$, where $e$ is the energy of the two parts and $r$ is a fast CMSIS dot product.
+
+After that, both take the median of the last 5 results and convert it into the note and the deviation in cents. If the algorithm is not sure enough, no note is shown.
+
+% =============================================================================
+\section{Results}
+
+\textbf{Tests.} For a fair comparison, both algorithms always got the same windows from the microphone, at 80\,MHz and in the Release build. The DWT cycle counter measured only the algorithm itself. We did two tests:
+\begin{itemize}
+  \item \textbf{Tones from a laptop:} 7 notes from 147.5 to 936.6\,Hz (written E3 to C6) for 15\,s each. Here we know the exact frequency, so we can measure the accuracy. The error is the median over all windows of a tone (about 120).
+  \item \textbf{Real clarinet:} The same 7 notes for about 10\,s each. Here we only checked if the detected note is right or wrong, because a player is never exactly in tune.
+\end{itemize}
+
+\begin{colblock}
+  \captionof{table}{Comparison of the algorithms.}\label{tab:compare}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    & A: FFT + HPS & B: YIN \\
+    \midrule
+    Mean error, tones       & 0.36\,ct      & \textbf{0.07\,ct} \\
+    Largest error, tones    & 0.82\,ct      & \textbf{0.15\,ct} \\
+    Wrong windows, tones    & 3 of 855      & \textbf{0 of 855} \\
+    Wrong windows, clarinet & \textbf{1 of 537} & 2 of 537 \\
+    Cycles per window       & \textbf{528\,k}   & 1396\,k \\
+    Processing time         & \textbf{6.61\,ms} & 17.46\,ms \\
+    Memory for buffers      & 52\,KB        & \textbf{9.5\,KB} \\
+    \bottomrule
+  \end{tabular}
+\end{colblock}
+
+\textbf{Accuracy.} Table~\ref{tab:compare} shows that both algorithms are far below the 5\,ct, and B is more accurate. The errors of A are largest for the three lowest notes (Figure~\ref{fig:errors}), because a bin of 4\,Hz is more cents wide there. All wrong windows were the first or last window of a note, which is partly silence. As a reference, we also ran the simple algorithm with the loudest FFT bin. It did not jump to the 3rd harmonic in our tests, but its error was 6.1\,ct on average and up to 11.6\,ct, which is not exact enough.
+
+\begin{colblock}
+  \includegraphics{errors.pdf}
+  \captionof{figure}{Error of A and B for each tone.}\label{fig:errors}
+\end{colblock}
+
+\textbf{Speed.} B needs 2.6 times as many cycles as A, because it calculates 120 sums over 2048 samples. Still, both are much faster than one hop, so no samples are lost. In total, the CPU is active for 7\,\% of the time with A and for 16\,\% with B.
+
+\begin{colblock}
+  \captionof{table}{Calculated energy per hop (124.6\,ms).}\label{tab:energy}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    & A: FFT + HPS & B: YIN \\
+    \midrule
+    Total active time   & 8.69\,ms         & 19.51\,ms \\
+    Active energy       & 347.5\,\textmu J & 780.2\,\textmu J \\
+    \quad of which algorithm & 264\,\textmu J & 699\,\textmu J \\
+    Sleep time          & 115.9\,ms        & 105.1\,ms \\
+    Sleep energy        & 1.7\,\textmu J   & 1.6\,\textmu J \\
+    \textbf{Total energy} & \textbf{349\,\textmu J} & \textbf{782\,\textmu J} \\
+    Average power       & 2.80\,mW         & 6.28\,mW \\
+    \bottomrule
+  \end{tabular}
+\end{colblock}
+
+\textbf{Energy.} The energy of one hop is
+\[ E = P_\mathrm{active}\,t_\mathrm{active} + P_\mathrm{sleep}\,t_\mathrm{sleep}. \]
+We used the assignment values: 40\,mW active (0.5\,mW/MHz at 80\,MHz) and 15\,\textmu W asleep. The active time was measured and also includes about 2\,ms for everything around the algorithm, like the display and the serial output. Table~\ref{tab:energy} shows that A only needs 45\,\% of the energy of B.
+
+However, the real sleep phase between two hops needs much more than 15\,\textmu W, because the clocks have to keep running for the microphone. If we calculate with the currents from the datasheet, A needs 26.2\,mW and B 28.3\,mW, so B needs only 8\,\% more. Then the clock frequency matters more than the algorithm: at 24\,MHz it would be only 7.9\,mW for A and 9.6\,mW for B. This also shows why Stop\,2 is useful. There the MCU needs only about 6\,\textmu W instead of about 25\,mW when it is awake and waiting.
+
+\textbf{Metronome and sleep mode.} Both worked well (Table~\ref{tab:other}). With the tap tempo, two taps were probably missed at the start of the 60\,BPM test.
+
+\begin{colblock}
+  \captionof{table}{Tests of the metronome and the sleep mode.}\label{tab:other}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Test & Result \\
+    \midrule
+    Beat & 113.930\,s, same as the laptop clock, no beat lost in 60 tempo changes \\
+    Tap tempo & 60 $\rightarrow$ 60\,BPM, 120 $\rightarrow$ 120--122\,BPM, 180 $\rightarrow$ 180--184\,BPM (from the 8th tap on) \\
+    Tap detection & 67 of 67 taps, no false taps \\
+    Stop\,2 & 14 of 14 wake-ups correct \\
+    \bottomrule
+  \end{tabularx}
+\end{colblock}
+
+% =============================================================================
+\section{Discussion}
+
+\textbf{Choice.} In the end we chose A for our tuner. Both algorithms find the right note, and both errors are too small to matter for tuning, but with the assignment values A needs less than half the energy. B would be the better choice if the memory is limited or if the highest accuracy is needed.
+
+\textbf{Limitations.} The energy was only calculated, without the microphone, the IMU and the LEDs. We only tested one clarinet and one player in one room, and only up to C6, but a clarinet can play higher. Also, speech is sometimes detected as a note.
+
+\textbf{Next steps.} We would lower the clock frequency and switch off unused clocks to save energy between hops.
+\end{multicols}
+
+\end{document}

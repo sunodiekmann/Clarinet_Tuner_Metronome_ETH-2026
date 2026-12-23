@@ -1,0 +1,72 @@
+--- Application/imu_tap.c
++++ Application/imu_tap.c
+@@ -152,3 +152,11 @@
+   }
+   return E_LSM6DSV16BX_SUCCESS;
+ }
++
++// Test build: read STATUS_REG ... OUTZ_A (0x1E ... 0x29) in one burst. Returns 1 if there is a new sample.
++int imu_diag_read_z(int16_t *z) {
++  uint8_t buf[12];
++  if (read_regs(LSM6DSV16BX_REG_STATUS_REG, 12, buf) != E_LSM6DSV16BX_SUCCESS) return -1;
++  *z = (int16_t)(buf[10] | (buf[11] << 8));
++  return buf[0] & 0x01;
++}
+--- Application/task_audio.c
++++ Application/task_audio.c
+@@ -278,7 +278,26 @@
+   LOGF_INF("CSV,hop,level,naive_f0,naive_conf,naive_cyc,A_f0,A_conf,A_cyc,B_f0,B_conf,B_cyc\r\n");
+ #endif
+ 
+-  // The UI starts and stops the stream (audio_start/audio_stop).
++  extern volatile uint32_t diag_edges, diag_edge_tick;
++  extern int imu_diag_read_z(int16_t *z);
++  vTaskDelay(1500); // IMU set up by the UI task.
++  static const char hex[] = "0123456789abcdef";
++  char line[16 * 4 + 1] = {0};
++  uint32_t n = 0, errors = 0;
++  TickType_t wake = xTaskGetTickCount();
++  while (1) {
++    vTaskDelayUntil(&wake, 1);
++    int16_t z;
++    int ret = imu_diag_read_z(&z);
++    if (ret < 0) errors++;
++    if (ret != 1) continue;
++    for (int i = 0; i < 4; i++) line[4 * n + i] = hex[((uint16_t)z >> (12 - 4 * i)) & 0xF];
++    if (++n == 16) {
++      n = 0;
++      LOGF_INF("Z,%lu,%lu,%lu,%lu,%s\r\n", (unsigned long)xTaskGetTickCount(), (unsigned long)diag_edges,
++               (unsigned long)diag_edge_tick, (unsigned long)errors, line);
++    }
++  }
+ 
+   while (1) {
+     uint32_t bits = 0;
+--- Application/task_ui.c
++++ Application/task_ui.c
+@@ -37,7 +37,7 @@
+ #define BTN_REPEAT_MS     100   // ... one step every BTN_REPEAT_MS.
+ #define BTN_HELD_POLL_MS  20    // Queue timeout while UP/DOWN is held.
+ #define TUNER_AUTOSTOP_MS 10000 // A running tuner stops after this long without a note.
+-#define IDLE_STOP2_MS     10000 // Stop 2 after this long without any event (nothing running).
++#define IDLE_STOP2_MS     36000000 // Stop 2 after this long without any event (nothing running).
+ #define TUNER_PRINT_MS    1000  // Period of the serial tuner output.
+ #define REF_DISPLAY_MS    1500  // How long the matrix shows a changed reference A4.
+ #define UI_POLL_MS        100   // Queue timeout while something time based is pending.
+@@ -63,6 +63,7 @@
+ StaticTimer_t tim_blink_buf = {0}; // Timer buffer.
+ 
+ // Tick of the last accepted edge per event type (written only from ISRs):
++volatile uint32_t diag_edges = 0, diag_edge_tick = 0;
+ static volatile TickType_t last_event_tick[EVT_TAP + 1] = {0};
+ 
+ // LED state, written by the UI task and read by the blink timer callback. All LED
+@@ -138,6 +139,8 @@
+       send_event_from_isr(EVT_BTN_ENTER);
+       break;
+     case IMU_INT1_Pin:
++      diag_edges++; // Every INT1 pulse, before the debounce.
++      diag_edge_tick = xTaskGetTickCountFromISR();
+       send_event_from_isr(EVT_TAP);
+       break;
+     default:

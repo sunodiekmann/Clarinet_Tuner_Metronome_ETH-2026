@@ -1,0 +1,74 @@
+    7.123 [000000010006] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  134.096 [000000010015] <INF> "ui": [POWER] awake (tap)
+  144.106 [000000020015] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  150.347 [000000020024] <INF> "ui": [POWER] awake (tap)
+  160.355 [000000030024] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  162.441 [000000030033] <INF> "ui": [POWER] awake (button)
+  165.712 [000000033302] <INF> "ui": [TUNER] A4 = 442 Hz, ENTER to start
+  175.720 [000000043302] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  180.606 [000000043311] <INF> "ui": [POWER] awake (tap)
+  186.838 [000000049539] <INF> "ui": [METRO] 120 BPM (stopped)
+  186.967 [000000049668] <INF> "ui": [METRO] tap 1/4
+  196.974 [000000059668] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  201.088 [000000059677] <INF> "ui": [POWER] awake (tap)
+  211.096 [000000069677] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  221.074 [000000069686] <INF> "ui": [POWER] awake (button)
+  221.918 [000000070528] <INF> "ui": [TUNER] A4 = 442 Hz, ENTER to start
+  222.939 [000000071549] <INF> "ui": [TUNER] start (A4 = 442 Hz)
+  223.944 [000000072554] <INF> "ui": [TUNER] -- no note --
+  224.944 [000000073554] <INF> "ui": [TUNER] -- no note --
+  225.945 [000000074554] <INF> "ui": [TUNER] -- no note --
+  226.946 [000000075554] <INF> "ui": [TUNER] -- no note --
+  227.947 [000000076554] <INF> "ui": [TUNER] stop (5 s without a note)
+  232.946 [000000081549] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  238.115 [000000081558] <INF> "ui": [POWER] awake (button)
+  248.123 [000000091558] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  255.193 [000000091567] <INF> "ui": [POWER] awake (button)
+  265.202 [000000101567] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  267.754 [000000101576] <INF> "ui": [POWER] awake (tap)
+  267.908 [000000101729] <INF> "ui": [METRO] 120 BPM (stopped)
+  268.046 [000000101868] <INF> "ui": [METRO] tap 1/4
+  269.477 [000000103298] <INF> "ui": [METRO] tap 2/4
+  279.486 [000000113298] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  283.808 [000000113307] <INF> "ui": [POWER] awake (tap)
+  293.817 [000000123307] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  304.752 [000000123316] <INF> "ui": [POWER] awake (button)
+  304.893 [000000123456] <INF> "ui": [METRO] tap 1/4
+  305.175 [000000123737] <INF> "ui": [TUNER] A4 = 442 Hz, ENTER to start
+  315.334 [000000133889] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  319.288 [000000133898] <INF> "ui": [POWER] awake (button)
+  329.296 [000000143898] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  332.006 [000000143907] <INF> "ui": [POWER] awake (button)
+  334.737 [000000146635] <INF> "ui": [TUNER] start (A4 = 442 Hz)
+  335.741 [000000147639] <INF> "ui": [TUNER] -- no note --
+  336.845 [000000148736] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  438.0 Hz | -16 ct  [---*-|-----]  LOW
+  337.866 [000000149756] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  438.0 Hz | -16 ct  [---*-|-----]  LOW
+  338.962 [000000150852] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  438.1 Hz | -16 ct  [---*-|-----]  LOW
+  339.984 [000000151873] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  438.0 Hz | -16 ct  [---*-|-----]  LOW
+  341.080 [000000152969] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  438.0 Hz | -16 ct  [---*-|-----]  LOW
+  342.102 [000000153990] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  439.9 Hz |  -8 ct  [----*|-----]  LOW
+  343.198 [000000155086] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  439.9 Hz |  -8 ct  [----*|-----]  LOW
+  344.220 [000000156107] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  442.0 Hz |  +0 ct  [-----*-----]  IN TUNE
+  345.317 [000000157203] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  443.1 Hz |  +4 ct  [-----*-----]  IN TUNE
+  346.339 [000000158223] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  445.0 Hz | +12 ct  [-----|*----]  HIGH
+  347.435 [000000159320] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  447.7 Hz | +22 ct  [-----|-*---]  HIGH
+  348.457 [000000160340] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  453.0 Hz | +42 ct  [-----|---*-]  HIGH
+  349.553 [000000161436] <INF> "ui": [TUNER] A4=442 | Bb-clar: written C5  (concert Bb4) |  456.9 Hz | -42 ct  [-*---|-----]  LOW
+  350.575 [000000162457] <INF> "ui": [TUNER] A4=442 | Bb-clar: written C5  (concert Bb4) |  461.0 Hz | -27 ct  [--*--|-----]  LOW
+  351.671 [000000163553] <INF> "ui": [TUNER] A4=442 | Bb-clar: written C5  (concert Bb4) |  463.3 Hz | -19 ct  [---*-|-----]  LOW
+  352.693 [000000164574] <INF> "ui": [TUNER] A4=442 | Bb-clar: written C5  (concert Bb4) |  457.6 Hz | -40 ct  [-*---|-----]  LOW
+  353.789 [000000165670] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  452.2 Hz | +40 ct  [-----|---*-]  HIGH
+  354.811 [000000166691] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  447.5 Hz | +21 ct  [-----|-*---]  HIGH
+  355.907 [000000167787] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  443.0 Hz |  +4 ct  [-----*-----]  IN TUNE
+  356.929 [000000168807] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  441.0 Hz |  -4 ct  [-----*-----]  IN TUNE
+  358.026 [000000169904] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  441.0 Hz |  -4 ct  [-----*-----]  IN TUNE
+  359.047 [000000170924] <INF> "ui": [TUNER] A4=442 | Bb-clar: written B4  (concert A4 ) |  440.9 Hz |  -4 ct  [-----*-----]  IN TUNE
+  360.137 [000000172021] <INF> "ui": [TUNER] -- no note --
+  361.137 [000000173021] <INF> "ui": [TUNER] -- no note --
+  362.138 [000000174021] <INF> "ui": [TUNER] -- no note --
+  363.138 [000000175021] <INF> "ui": [TUNER] -- no note --
+  364.146 [000000176021] <INF> "ui": [TUNER] -- no note --
+  364.947 [000000176828] <INF> "ui": [TUNER] stop (5 s without a note)
+  370.044 [000000181920] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+  376.406 [000000181929] <INF> "ui": [POWER] awake (tap)
+  386.415 [000000191929] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)

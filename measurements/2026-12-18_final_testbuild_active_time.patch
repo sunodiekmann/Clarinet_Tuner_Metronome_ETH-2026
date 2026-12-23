@@ -1,0 +1,106 @@
+--- Application/power.c
++++ Application/power.c
+@@ -18,8 +18,14 @@
+ // Called by the FreeRTOS idle task whenever no other task is ready (configUSE_IDLE_HOOK).
+ // The RTOS tick keeps running and wakes the CPU every 1 ms. Main regulator, as in
+ // Lab 10: the low-power regulator is only allowed up to 2 MHz.
++volatile uint32_t m_sleep_cyc = 0;
+ void vApplicationIdleHook(void) {
++  // Masked: WFI still wakes on an interrupt, but the ISR runs after the measurement.
++  __disable_irq();
++  uint32_t start = DWT->CYCCNT;
+   HAL_PWR_EnterSLEEPMode(PWR_MAINREGULATOR_ON, PWR_SLEEPENTRY_WFI);
++  m_sleep_cyc += DWT->CYCCNT - start;
++  __enable_irq();
+ }
+ 
+ // ==== Stop 2 =================================================================
+--- Application/task_audio.c
++++ Application/task_audio.c
+@@ -209,14 +209,17 @@
+ 
+ #else
+ 
++extern volatile uint32_t m_sleep_cyc;
++static int m_algo = 1;          // 1 = A, 2 = B.
++static uint32_t m_algo_cyc = 0; // Cycles inside the algorithm calls.
++static uint32_t m_voiced = 0;   // Windows with a note.
+ // Normal mode: run only the selected algorithm.
+ static void estimate_pitch(float level, struct pitch_result *res) {
+   UNUSED(level);
+-#if TUNER_ALGO == TUNER_ALGO_FFT
+-  pitch_fft_estimate(frame, res);
+-#else
+-  pitch_yin_estimate(frame, res);
+-#endif
++  uint32_t start = DWT->CYCCNT;
++  if (m_algo == 1) pitch_fft_estimate(frame, res);
++  else pitch_yin_estimate(frame, res);
++  m_algo_cyc += DWT->CYCCNT - start;
+ }
+ 
+ #endif /* TUNER_BENCHMARK */
+@@ -237,7 +240,7 @@
+ 
+   // Voicing: is a note played?
+ #if TUNER_ALGO == TUNER_ALGO_FFT
+-  int voiced = (level >= RMS_MIN && res.confidence >= CONF_MIN_A && res.f0 > 0.0f);
++  int voiced = (level >= RMS_MIN && res.confidence >= ((m_algo == 2) ? CONF_MIN_B : CONF_MIN_A) && res.f0 > 0.0f);
+ #else
+   int voiced = (level >= RMS_MIN && res.confidence >= CONF_MIN_B && res.f0 > 0.0f);
+ #endif
+@@ -253,6 +256,7 @@
+   res.f0 = tuner_median_add(&median, res.f0);
+   send_event(EVT_PITCH, &res);
+   was_voiced = 1;
++  m_voiced++;
+ }
+ 
+ // ==== Entry Point ============================================================
+@@ -278,7 +282,13 @@
+   LOGF_INF("CSV,hop,level,naive_f0,naive_conf,naive_cyc,A_f0,A_conf,A_cyc,B_f0,B_conf,B_cyc\r\n");
+ #endif
+ 
+-  // The UI starts and stops the stream (audio_start/audio_stop).
++  // Test build: press RIGHT and ENTER (start the tuner) without buttons.
++  vTaskDelay(1500);
++  struct ui_event press = {.type = EVT_BTN_RIGHT, .tick = xTaskGetTickCount()};
++  xQueueSend(queue_ui, &press, portMAX_DELAY);
++  press.type = EVT_BTN_ENTER;
++  xQueueSend(queue_ui, &press, portMAX_DELAY);
++  uint32_t m_hops = 0, m_active = 0, m_elapsed = 0, m_rounds = 0;
+ 
+   while (1) {
+     uint32_t bits = 0;
+@@ -294,6 +304,20 @@
+       LOGF_WRN("Overrun: processing took longer than one hop!\r\n");
+     }
+ 
++    // Blocks of 100 hops, after 8 hops of settling. A and B alternate:
++    m_hops++;
++    uint32_t t = DWT->CYCCNT, slept = m_sleep_cyc;
++    if (m_hops == 8) {
++      m_elapsed = t; m_active = t - slept; m_algo_cyc = 0; m_voiced = 0;
++    } else if (m_hops == 108) {
++      LOGF_INF("ACTIVE %c n=100 voiced %lu per hop: period %.0f active %.0f algo %.0f cyc\r\n", (m_algo == 1) ? 'A' : 'B',
++               (unsigned long)m_voiced, (float)(t - m_elapsed) / 100.0f, (float)(t - slept - m_active) / 100.0f,
++               (float)m_algo_cyc / 100.0f);
++      m_hops = 0;
++      m_algo = 3 - m_algo;
++      if (++m_rounds == 6) LOGF_INF("MEASUREMENT DONE\r\n");
++    }
++
+     // Append the half that was just filled:
+     const int32_t *hop = (bits & NOTIFY_HALF_SECOND) ? &mic_buffer[AUDIO_HOP_N] : &mic_buffer[0];
+     frame_push_hop(hop);
+--- Application/task_ui.c
++++ Application/task_ui.c
+@@ -36,7 +36,7 @@
+ #define BTN_REPEAT_DLY_MS 500   // UP/DOWN held this long start to repeat ...
+ #define BTN_REPEAT_MS     100   // ... one step every BTN_REPEAT_MS.
+ #define BTN_HELD_POLL_MS  20    // Queue timeout while UP/DOWN is held.
+-#define TUNER_AUTOSTOP_MS 10000 // A running tuner stops after this long without a note.
++#define TUNER_AUTOSTOP_MS 600000 // A running tuner stops after this long without a note.
+ #define IDLE_STOP2_MS     10000 // Stop 2 after this long without any event (nothing running).
+ #define TUNER_PRINT_MS    1000  // Period of the serial tuner output.
+ #define REF_DISPLAY_MS    1500  // How long the matrix shows a changed reference A4.

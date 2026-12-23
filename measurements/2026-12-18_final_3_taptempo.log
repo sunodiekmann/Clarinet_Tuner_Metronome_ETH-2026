@@ -1,0 +1,68 @@
+    0.074 
+    0.074 
+    0.077 === Clarinet Tuner & Metronome ===
+    0.086 LEFT: metronome | RIGHT: tuner | ENTER: start/stop | UP/DOWN: BPM or A4 | tap: tap tempo / wake
+    0.090 Note: LEFT cannot wake the board from sleep.
+    0.091 
+    0.096 [000000000004] <INF> "ui": [METRO] 120 BPM (stopped)
+   10.086 [000000010006] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
+   18.563 [000000010015] <INF> "ui": [POWER] awake (button)
+   23.275 [000000014725] <INF> "ui": [METRO] tap 1/4
+   24.247 [000000015697] <INF> "ui": [METRO] tap 2/4
+   25.183 [000000016632] <INF> "ui": [METRO] tap 3/4
+   27.134 [000000018581] <INF> "ui": [METRO] tap 2/4
+   28.176 [000000019622] <INF> "ui": [METRO] tap 2/4
+   30.258 [000000021704] <INF> "ui": [METRO] tap 1/4
+   31.255 [000000022700] <INF> "ui": [METRO] tap 2/4
+   32.248 [000000023692] <INF> "ui": [METRO] tap 3/4
+   33.269 [000000024709] <INF> "ui": [METRO] tap tempo: 60 BPM (59.9, 4 taps, last interval 1017 ms)
+   34.240 [000000025679] <INF> "ui": [METRO] tap tempo: 60 BPM (60.4, 5 taps, last interval 970 ms)
+   35.205 [000000026644] <INF> "ui": [METRO] tap tempo: 60 BPM (60.7, 6 taps, last interval 965 ms)
+   36.211 [000000027649] <INF> "ui": [METRO] tap tempo: 60 BPM (60.6, 7 taps, last interval 1004 ms)
+   37.211 [000000028649] <INF> "ui": [METRO] tap tempo: 60 BPM (60.5, 8 taps, last interval 1001 ms)
+   38.231 [000000029667] <INF> "ui": [METRO] tap tempo: 60 BPM (60.3, 8 taps, last interval 1018 ms)
+   39.159 [000000030596] <INF> "ui": [METRO] tap tempo: 60 BPM (60.8, 8 taps, last interval 929 ms)
+   40.226 [000000031662] <INF> "ui": [METRO] tap tempo: 60 BPM (60.4, 8 taps, last interval 1066 ms)
+   41.226 [000000032662] <INF> "ui": [METRO] tap tempo: 60 BPM (60.1, 8 taps, last interval 1000 ms)
+   42.215 [000000033650] <INF> "ui": [METRO] tap tempo: 60 BPM (59.9, 8 taps, last interval 988 ms)
+   50.239 [000000041675] <INF> "ui": [METRO] tap 1/4
+   50.706 [000000042141] <INF> "ui": [METRO] tap 2/4
+   51.177 [000000042612] <INF> "ui": [METRO] tap 3/4
+   51.699 [000000043129] <INF> "ui": [METRO] tap tempo: 124 BPM (123.7, 4 taps, last interval 517 ms)
+   52.206 [000000043634] <INF> "ui": [METRO] tap tempo: 122 BPM (122.4, 5 taps, last interval 505 ms)
+   52.703 [000000044131] <INF> "ui": [METRO] tap tempo: 122 BPM (122.1, 6 taps, last interval 497 ms)
+   53.173 [000000044602] <INF> "ui": [METRO] tap tempo: 122 BPM (123.0, 7 taps, last interval 471 ms)
+   53.678 [000000045107] <INF> "ui": [METRO] tap tempo: 122 BPM (122.3, 8 taps, last interval 505 ms)
+   54.171 [000000045600] <INF> "ui": [METRO] tap tempo: 122 BPM (121.4, 8 taps, last interval 493 ms)
+   54.669 [000000046097] <INF> "ui": [METRO] tap tempo: 120 BPM (120.5, 8 taps, last interval 497 ms)
+   55.152 [000000046580] <INF> "ui": [METRO] tap tempo: 122 BPM (121.7, 8 taps, last interval 483 ms)
+   55.649 [000000047077] <INF> "ui": [METRO] tap tempo: 122 BPM (122.0, 8 taps, last interval 497 ms)
+   56.161 [000000047589] <INF> "ui": [METRO] tap tempo: 122 BPM (121.5, 8 taps, last interval 511 ms)
+   56.650 [000000048077] <INF> "ui": [METRO] tap tempo: 120 BPM (120.9, 8 taps, last interval 489 ms)
+   57.141 [000000048568] <INF> "ui": [METRO] tap tempo: 122 BPM (121.4, 8 taps, last interval 491 ms)
+   57.646 [000000049072] <INF> "ui": [METRO] tap tempo: 120 BPM (121.0, 8 taps, last interval 504 ms)
+   58.156 [000000049583] <INF> "ui": [METRO] tap tempo: 120 BPM (120.5, 8 taps, last interval 511 ms)
+   58.642 [000000050068] <INF> "ui": [METRO] tap tempo: 120 BPM (120.4, 8 taps, last interval 485 ms)
+   59.139 [000000050565] <INF> "ui": [METRO] tap tempo: 120 BPM (120.4, 8 taps, last interval 497 ms)
+   59.614 [000000051040] <INF> "ui": [METRO] tap tempo: 122 BPM (121.7, 8 taps, last interval 475 ms)
+   67.666 [000000059091] <INF> "ui": [METRO] tap 1/4
+   67.999 [000000059425] <INF> "ui": [METRO] tap 2/4
+   68.332 [000000059757] <INF> "ui": [METRO] tap 3/4
+   68.690 [000000060109] <INF> "ui": [METRO] tap tempo: 176 BPM (176.8, 4 taps, last interval 352 ms)
+   69.012 [000000060431] <INF> "ui": [METRO] tap tempo: 180 BPM (179.1, 5 taps, last interval 322 ms)
+   69.344 [000000060763] <INF> "ui": [METRO] tap tempo: 180 BPM (179.4, 6 taps, last interval 332 ms)
+   69.654 [000000061073] <INF> "ui": [METRO] tap tempo: 182 BPM (181.6, 7 taps, last interval 310 ms)
+   69.978 [000000061397] <INF> "ui": [METRO] tap tempo: 182 BPM (182.1, 8 taps, last interval 324 ms)
+   70.315 [000000061735] <INF> "ui": [METRO] tap tempo: 182 BPM (181.8, 8 taps, last interval 338 ms)
+   70.638 [000000062057] <INF> "ui": [METRO] tap tempo: 182 BPM (182.6, 8 taps, last interval 322 ms)
+   70.976 [000000062395] <INF> "ui": [METRO] tap tempo: 184 BPM (183.7, 8 taps, last interval 338 ms)
+   71.325 [000000062743] <INF> "ui": [METRO] tap tempo: 182 BPM (181.7, 8 taps, last interval 348 ms)
+   71.659 [000000063078] <INF> "ui": [METRO] tap tempo: 182 BPM (181.5, 8 taps, last interval 334 ms)
+   71.990 [000000063408] <INF> "ui": [METRO] tap tempo: 180 BPM (179.9, 8 taps, last interval 330 ms)
+   72.316 [000000063733] <INF> "ui": [METRO] tap tempo: 180 BPM (179.8, 8 taps, last interval 326 ms)
+   72.650 [000000064068] <INF> "ui": [METRO] tap tempo: 180 BPM (180.0, 8 taps, last interval 335 ms)
+   72.964 [000000064381] <INF> "ui": [METRO] tap tempo: 180 BPM (180.7, 8 taps, last interval 313 ms)
+   73.299 [000000064717] <INF> "ui": [METRO] tap tempo: 180 BPM (180.9, 8 taps, last interval 336 ms)
+   73.637 [000000065054] <INF> "ui": [METRO] tap tempo: 182 BPM (181.7, 8 taps, last interval 337 ms)
+   73.984 [000000065402] <INF> "ui": [METRO] tap tempo: 180 BPM (180.6, 8 taps, last interval 348 ms)
+   83.989 [000000075402] <INF> "ui": [POWER] Stop 2 (wake: tap, UP, DOWN, RIGHT, ENTER)
